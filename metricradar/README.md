@@ -1,73 +1,76 @@
-# React + TypeScript + Vite
+# MetricRadar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard de métricas SaaS (frontend) feito com **Vite + React + TypeScript**, **Tailwind**, componentes **shadcn/ui** e gráficos com **Recharts**.
 
-Currently, two official plugins are available:
+Atualmente, a home do dashboard exibe 3 widgets:
+- **MRR** (receita recorrente mensal) + variação vs. mês anterior
+- **Churn Rate** (sempre exibido como negativo, 1 casa decimal)
+- **NPS** (inteiro)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Os dados são mockados em `src/mocks/metrics.ts` e o “fetch” é simulado via `setTimeout` (com skeletons de carregamento).
 
-## React Compiler
+## Rodando o projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+## Testes e cobertura
+
+O projeto usa **Vitest** + **Testing Library** + **jsdom**.
+
+```bash
+# roda testes
+npx vitest run
+
+# roda testes com coverage
+npx vitest run --coverage
+```
+
+Setup do ambiente de testes:
+- `vite.config.ts`: configuração do Vitest (`environment: 'jsdom'`, `globals: true`, `setupFiles`)
+- `src/test/setup.ts`: importa `@testing-library/jest-dom/vitest`
+
+## Estrutura do dashboard
+
+- `src/App.tsx`: página inicial do dashboard (título "MetricRadar" + grid responsivo 1 col / 3 col)
+- `src/features/dashboard/widgets/`: widgets e skeletons
+  - `mrr-widget.tsx` / `mrr-widget-skeleton.tsx`
+  - `ChurnWidget.tsx` / `ChurnWidgetSkeleton.tsx`
+  - `NpsWidget.tsx` / `NpsWidgetSkeleton.tsx`
+
+## Cursor AI: rules e skills do projeto
+
+Este repositório documenta regras e skills para guiar o Cursor/Agent durante o desenvolvimento.
+
+### Rule: `.cursorrules`
+
+Arquivo com **regras de implementação** e **padrões de arquitetura** para o projeto:
+- **Stack obrigatória**: Vite, Tailwind (com `cn()`), shadcn/ui e Recharts
+- **Arquitetura**: organizar por features em `src/features/[feature]` (ex.: `src/features/dashboard/widgets`)
+- **Widgets como “dumb components”**: recebem `title`, `value`, `trend` (quando aplicável) e `isLoading`
+- **Loading state**: sempre usar `Skeleton` (shadcn/ui), nunca `Loading...`
+- **Dados**: sempre vindos de `src/mocks/metrics.ts` (não inventar dado dentro do componente)
+- **Estilo/qualidade**: TypeScript strict e cores de tendência (`text-green-600`, `text-red-600`, `text-gray-600`)
+
+### Skill: `metric-formatter` (`.cursor/skills/metric-formatter.md`)
+
+Define as **regras de negócio de formatação** (pt-BR) usadas no dashboard:
+- **MRR/ARR**: BRL com `R$` e abreviação para milhões/bilhões (ex.: `R$ 1,2M`)
+- **Churn Rate**: sempre `-X,X%` (negativo, 1 casa decimal)
+- **NPS**: inteiro (sem casas decimais)
+
+### Skill: `test-automation-expert` (`.cursor/skills/test-automation-expert.md`)
+
+Define o padrão de **testes automatizados** do projeto:
+- **Stack**: Vitest + Testing Library + jest-dom + jsdom
+- **Timers**: uso de `vi.useFakeTimers()` quando houver `setTimeout`
+- **Foco**: comportamento do usuário (o que aparece na UI), não detalhes internos de `useState`
+- **Cobertura mínima**: garantir pelo menos **95%** em `Stmts | Branch | Funcs | Lines` para os arquivos testados
