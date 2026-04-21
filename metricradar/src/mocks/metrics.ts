@@ -5,9 +5,18 @@ export type MrrSnapshot = {
   monthOverMonthChange: number
 }
 
-const MOCK_MRR_SNAPSHOT: MrrSnapshot = {
+export type DashboardSnapshot = MrrSnapshot & {
+  /** Churn rate mensal em fração (ex.: 0.024 = 2,4%). */
+  churnRate: number
+  /** Net Promoter Score (inteiro). */
+  nps: number
+}
+
+const MOCK_DASHBOARD_SNAPSHOT: DashboardSnapshot = {
   mrrBrl: 187_632.9,
   monthOverMonthChange: 0.052,
+  churnRate: 0.024,
+  nps: 47,
 }
 
 /**
@@ -18,6 +27,25 @@ export function fetchMrrMetric(options?: {
 }): Promise<MrrSnapshot> {
   const delayMs = options?.delayMs ?? 900
   return new Promise((resolve) => {
-    setTimeout(() => resolve(MOCK_MRR_SNAPSHOT), delayMs)
+    setTimeout(
+      () =>
+        resolve({
+          mrrBrl: MOCK_DASHBOARD_SNAPSHOT.mrrBrl,
+          monthOverMonthChange: MOCK_DASHBOARD_SNAPSHOT.monthOverMonthChange,
+        }),
+      delayMs,
+    )
+  })
+}
+
+/**
+ * Simula chamada à API de métricas (snapshot do dashboard).
+ */
+export function fetchDashboardMetrics(options?: {
+  delayMs?: number
+}): Promise<DashboardSnapshot> {
+  const delayMs = options?.delayMs ?? 900
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(MOCK_DASHBOARD_SNAPSHOT), delayMs)
   })
 }
