@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 export function MrrWidgetSkeleton() {
   return (
     <section
-      className="flex w-full max-w-sm flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 text-left shadow-sm"
+      className="flex w-full flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 text-left shadow-sm"
       aria-busy="true"
       aria-label="Carregando receita recorrente mensal"
     >

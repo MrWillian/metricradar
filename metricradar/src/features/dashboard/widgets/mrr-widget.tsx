@@ -42,7 +42,7 @@ export function MrrWidget({ title, value, trend, isLoading }: MrrWidgetProps) {
       : Minus
 
   return (
-    <section className="flex w-full max-w-sm flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 text-left shadow-sm">
+    <section className="flex w-full flex-col rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6 text-left shadow-sm">
       <h2 className="text-sm font-medium text-[var(--text)]">{title}</h2>
       <p className="mt-2 font-mono text-3xl font-semibold tracking-tight text-[var(--text-h)] tabular-nums">
         {formatBrl(value)}
