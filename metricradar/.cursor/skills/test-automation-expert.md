@@ -12,6 +12,7 @@ Você é um especialista em qualidade de código. Seu objetivo é garantir que o
 - **Biblioteca de Renderização:** @testing-library/react
 - **Simulação de Timers:** `vi.useFakeTimers()` para controlar `setTimeout`.
 - **Asserções:** `expect` do Vitest com `@testing-library/jest-dom`.
+- **Cobertura:** cobrir no mínimo 95% do itens (`Stmts | % Branch | % Funcs | % Line`) no arquivo testado.
 
 ## Filosofia de Teste (O que testar)
 1. **Comportamento do Usuário, não Implementação:** NUNCA teste `useState`. Teste o que o usuário **vê** e **interage**.
